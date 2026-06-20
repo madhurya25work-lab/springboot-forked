@@ -19,11 +19,23 @@ pipeline {
         }
 
         stage('Build') {
-            steps {
-                sh 'mvn clean package'
-            }
+    steps {
+        sh '''
+        docker run --rm \
+          -v $PWD:/app \
+          -w /app \
+          maven:3.9.11-eclipse-temurin-17 \
+          mvn clean package
+        '''
+    }
+}
         }
 
+	stage('Docker Check') {
+    steps {
+        sh 'docker --version'
+    }
+}
         stage('Docker Build') {
             steps {
                 sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
