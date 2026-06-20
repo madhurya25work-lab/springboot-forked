@@ -6,6 +6,10 @@ pipeline {
         IMAGE_TAG  = "latest"
     }
 
+    options {
+	skipDefaultCheckout(true)
+    }
+
     stages {
 
         stage('Checkout') {
