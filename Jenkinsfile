@@ -14,7 +14,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/madhurya25work-lab/springboot-forked.git'
+                git branch: 'main', url: 'https://github.com/madhurya25work-lab/springboot-forked.git'
             }
         }
 
